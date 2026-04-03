@@ -3,6 +3,9 @@ import holidays
 import pycountry
 from datetime import date
 from typing import Optional
+from fastapi.middleware.cors import CORSMiddleware
+
+
 
 app = FastAPI(
     title="World Holidays API",
@@ -11,6 +14,17 @@ app = FastAPI(
     docs_url="/swagger",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost",
+        "http://127.0.0.1",
+        "http://0.0.0.0",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 def resolve_to_alpha2(user_input: str) -> Optional[str]:
@@ -52,7 +66,7 @@ def get_holidays(
         raise HTTPException(status_code=400, detail="Could not recognize country. Use name, 2-letter, or 3-letter code.")
 
     try:
-        h = holidays.country_holidays(alpha2, years=[year])
+        h = holidays.country_holidays(alpha2, years=[year], language=weekday_lang)
     except Exception:
         raise HTTPException(status_code=400, detail="Country recognized but not supported by holidays package.")
 

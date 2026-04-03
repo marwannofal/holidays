@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: holidays-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: holidays-frontend
+    ports:
+      - "80:80" # Maps port 80 inside the container to port 80 on your machine
+    depends_on:
+      - backend
+    restart: unless-stopped

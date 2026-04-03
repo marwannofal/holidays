@@ -1,0 +1,157 @@
+/* Base Variables exclusively for Litepicker & TomSelect injection */
+:root {
+    --input-bg: #FFFFFF;
+    --border-color: #DCE3DE;
+    --text-primary: #223328;
+    --surface-color: #FFFFFF;
+    --bg-color: #F4F7F5;
+    --accent-color: #4A7C59;
+    --shadow: 0 4px 6px -1px rgba(34, 51, 40, 0.08);
+    --litepicker-is-start-color-bg: var(--accent-color);
+    --litepicker-is-end-color-bg: var(--accent-color);
+    --litepicker-is-in-range-color: rgba(74, 124, 89, 0.12);
+}
+
+/* <-- CHANGED: Now targets the .dark class */
+.dark {
+    --input-bg: #1B241E;
+    --border-color: #334437;
+    --text-primary: #E8EDE9;
+    --surface-color: #212C24;
+    --bg-color: #161D18;
+    --accent-color: #68A67B;
+    --shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.4);
+    --litepicker-container-months-color-bg: var(--surface-color);
+    --litepicker-month-header-color: var(--text-primary);
+    --litepicker-day-color: var(--text-primary);
+    --litepicker-day-color-hover: var(--accent-color);
+    --litepicker-button-prev-month-color: #8E9E93;
+    --litepicker-button-next-month-color: #8E9E93;
+}
+
+/* Localization & RTL Support */
+[dir="rtl"] * {
+    font-family: "Amiri", "Segoe UI", Tahoma, Arial, sans-serif !important;
+    letter-spacing: normal !important;
+}
+
+[dir="rtl"] .logo {
+    flex-direction: row;
+}
+
+[dir="rtl"] .ts-dropdown .option,
+[dir="rtl"] .ts-control .item {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-right: 12px !important;
+    width: 100% !important;
+}
+
+[dir="rtl"] .flag-img {
+    margin-right: 0 !important;
+    margin-left: 12px !important;
+}
+
+[dir="rtl"] .ts-control {
+    padding-right: 12px !important;
+}
+
+[dir="rtl"] select,
+[dir="rtl"] option,
+[dir="rtl"] .ts-control {
+    text-align: right;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif !important;
+}
+
+/* Plugin Structural Overrides */
+.ts-wrapper.single .ts-control,
+.ts-control {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 0.5rem;
+    color: var(--text-primary) !important;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.ts-control>input {
+    color: var(--text-primary) !important;
+    font-size: 1.1rem;
+}
+
+.ts-dropdown {
+    background-color: var(--surface-color) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    margin-top: 4px;
+}
+
+.ts-dropdown .option {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+}
+
+.ts-dropdown .option:hover,
+.ts-dropdown .active {
+    background-color: var(--bg-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.ts-control.focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1) !important;
+}
+
+.litepicker {
+    font-family: "Slabo 27px", serif !important;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    border-radius: 0.75rem;
+}
+
+.litepicker .container__months {
+    background: var(--litepicker-container-months-color-bg);
+    border-radius: 0.75rem;
+}
+
+[dir="rtl"] .litepicker {
+    font-family: "Amiri", serif !important;
+}
+
+.holiday-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--surface-color);
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.holiday-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(34, 51, 40, 0.1);
+    border-color: var(--accent-color);
+}
+
+.holiday-date {
+    font-size: 0.95rem;
+    color: var(--accent-color);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.3px;
+}
+
+.holiday-name {
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
